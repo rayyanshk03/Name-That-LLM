@@ -173,6 +173,20 @@ def patch_infer(s):
     return s
 
 
+def patch_reader(s):
+    """The public Mistral copy asks for bfloat16, which a T4 only emulates: 64 tokens/s, about 2.7 h on the full test.
+    float16 was measured about 6 times faster with the same accuracy (aryanawasthiteykik's public 0.774 notebook)."""
+    return swap(s, '    model.eval()\n    log("  bicl base (NF4)"', '''    asked = [m for m in model.modules() if getattr(m, "compute_dtype", None) is torch.bfloat16]
+    if "mistral" in type(model).__name__.lower():       # Gemma can overflow in float16, so the others stay as they are
+        for m in asked:
+            m.compute_dtype, m.compute_type_is_set = torch.float16, True
+        log("  bicl float16 fix: changed", len(asked), "layers")
+    elif asked:
+        log("  bicl note:", len(asked), "layers use bfloat16, left as they are")
+    model.eval()
+    log("  bicl base (NF4)"''')
+
+
 def cell(kind, source):
     extra = {"execution_count": None, "outputs": []} if kind == "code" else {}
     return {"cell_type": kind, "metadata": {}, "source": source.splitlines(True), **extra}
@@ -182,6 +196,8 @@ def build(base, donor):
     cells = base["cells"]
     i = only(cells, "%%writefile infer.py")
     cells[i]["source"] = patch_infer(text(cells[i])).splitlines(True)
+    i = only(cells, "def load_model_4bit")
+    cells[i]["source"] = patch_reader(text(cells[i])).splitlines(True)
     sibling, extra = donor_steps(donor["cells"])
     at = only(cells, "def flash_neighbors") + 1
     cells[at:at] = [cell("code", sibling), cell("code", extra)]
