@@ -40,13 +40,15 @@ Saving a version of this notebook on Kaggle:
 0. **Combine the two submissions.** Submission 1 ends with two steps for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
    - Built with `src/build_combined.py`, not run on Kaggle or submitted yet.
    - The added steps need a prompt groups file that submission 2 never saves. The script adds that line, and prints a warning if the file is missing.
+   - Speed fix: the public Mistral copy ran at 64 tokens per second on a T4. The hidden test has about 4,000 passages, so that reader alone would take about 2.7 hours, and our own 75-minute limit would have dropped it. It now computes in float16, which another author measured at about 6 times faster. Submission 2 was sent with the slow setting.
    - They can change at most 3.7% of answers (2.5% + 1.2%), so expect a small gain.
    - Time guard: valid answers are saved after every reader and stage, and the newest ones are used if the run crashes or reaches 8.5 hours. Submission 2 as sent has no such protection, so a slow run would score nothing.
    - `src/test_combined.py` checks each added step on its own, the reader loop with a broken reader, and the guard after a crash and a timeout.
 1. **Our own group reader.** All five published readers come from one team, so a reader trained on different data adds something new. Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
-2. **The hard pairs.** gemini-3.7-flash vs 3.8-flash, and claude-fable-5 vs glm-5.3 vs glm-5.3-flash. Most remaining errors are reported there.
+2. **The hard pairs.** Small specialists did not help our CPU models ([tests](reports/idea_tests.md)), so this now waits for a big reader. gemini-3.7-flash vs 3.8-flash, and claude-fable-5 vs glm-5.3 vs glm-5.3-flash. Most remaining errors are reported there.
 3. **Honest validation.** Hold out whole prompts and score with 1 to 4 answers per prompt, like the hidden test. Full 18-answer groups give gains that vanish on the board.
-4. **A strong team.** Top teams combine different data and models. A good reader of our own is what makes us worth merging with.
+4. **Adaptive blend.** A second model that sets the weights per passage was the only idea that helped in the [local tests](reports/idea_tests.md), +0.020 on weak models. It needs fair predictions from the big readers before it can be trusted.
+5. **A strong team.** Top teams combine different data and models. A good reader of our own is what makes us worth merging with.
 
 ## Schedule
 | Dates | Work | Done when |

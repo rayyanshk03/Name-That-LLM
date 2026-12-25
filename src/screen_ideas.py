@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier
 from scipy.special import log_softmax, softmax
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score as bacc
 from sklearn.model_selection import StratifiedGroupKFold
@@ -55,7 +56,7 @@ else:
                     c = LogisticRegression(C=10, max_iter=500).fit(Xa[m], y[a][m])
                     spec[i][b] = c.predict_proba(Xb)[:, [list(c.classes_).index(j) for j in ids]]
         for name, X in (("style", S), ("finger", F)):
-            c = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=1000)).fit(X[a], y[a])
+            c = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression(C=0.5, max_iter=1000)).fit(X[a], y[a])
             oof[name][b] = np.log(c.predict_proba(X[b]) + 1e-9)
         print("fold", k, flush=True)
     np.savez(cache, **oof, **{f"spec{i}": v for i, v in spec.items()})
@@ -105,7 +106,7 @@ for p in P:
     s = np.sort(p, 1)
     meta += [-(p * np.log(p + 1e-9)).sum(1), s[:, -1] - s[:, -2]]
 meta = np.column_stack(meta)
-for name, make in (("logistic", lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.02, max_iter=1000))),
+for name, make in (("logistic", lambda: make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression(C=0.02, max_iter=1000))),
                    ("shallow trees", lambda: LGBMClassifier(n_estimators=120, max_depth=3, learning_rate=0.05, min_child_samples=40,
                                                             colsample_bytree=0.5, n_jobs=4, verbose=-1))):
     X, pred = np.column_stack([*oof.values(), meta]), np.zeros(len(tr), int)
