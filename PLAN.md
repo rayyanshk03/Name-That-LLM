@@ -38,9 +38,9 @@ Saving a version of this notebook on Kaggle:
 
 ## What we add
 0. **Combine the two submissions.** Submission 1 ends with two steps for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
-   - Built with `src/build_combined.py`, not run on Kaggle or submitted yet.
+   - Built with `src/build_combined.py`. **Submitted once on 26 December, about 00:58 IST** (build 3c42c96016). Its check run passed in 2,923 seconds with internet off.
    - The added steps need a prompt groups file that submission 2 never saves. The script adds that line, and prints a warning if the file is missing.
-   - Speed fix: the public Mistral copy ran at 64 tokens per second on a T4. The hidden test has about 4,000 passages, so that reader alone would take about 2.7 hours, and our own 75-minute limit would have dropped it. It now computes in float16, which another author measured at about 6 times faster. Submission 2 was sent with the slow setting.
+   - Speed fix: the public Mistral copy ran at 64 tokens per second on a T4. The hidden test has about 4,000 passages, so that reader alone would take about 2.7 hours, and our own 75-minute limit would have dropped it. It now computes in float16: 324 tokens per second in our check run, up from 71, with the same accuracy (0.868 on 53 training passages). That is about 32 minutes on the full test. Submission 2 was sent with the slow setting.
    - They can change at most 3.7% of answers (2.5% + 1.2%), so expect a small gain.
    - Time guard: valid answers are saved after every reader and stage, and the newest ones are used if the run crashes or reaches 8.5 hours. Submission 2 as sent has no such protection, so a slow run would score nothing.
    - `src/test_combined.py` checks each added step on its own, the reader loop with a broken reader, and the guard after a crash and a timeout.
