@@ -1,0 +1,11 @@
+data/
+__pycache__/
+*.parquet
+*.csv
+*.npz
+*.npy
+*.zip
+*.safetensors
+kaggle.json
+.env
+.DS_Store

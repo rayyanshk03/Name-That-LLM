@@ -1,1 +1,26 @@
-# Name-That-LLM
+# Name That LLM
+
+Kaggle competition: say which of 18 models wrote a short passage. https://www.kaggle.com/competitions/name-that-llm
+
+- **Join and accept the rules by:** 6 January 2027, 23:59 UTC (05:29 IST on 7 January)
+- **Last submission:** 14 January 2027, 23:59 UTC (05:29 IST on 15 January)
+- **Score:** balanced accuracy, so every model counts equally. Random guessing gives 0.056.
+- **Limits:** 5 submissions a day, 2 final picks, notebook up to 9 hours, internet off.
+- **Awards medals:** yes.
+
+## Status
+First real score on 25 December: **0.320** (5 folds grouped by prompt, official data only, not submitted). See `reports/cv_train_only.txt`. The classifier comparison in `src/compare.py` was interrupted after 1 of 5 folds and is not worth finishing: text statistics can't reach a medal. The way forward is in [PLAN.md](PLAN.md).
+
+What other people report (not our results): text statistics on the official data score about 0.35 on the public board, the same idea with extra public passages about 0.42, and full public pipelines about 0.73. On 25 December first place was 0.857 and 99th was 0.781.
+
+## Run it
+1. Accept the rules on Kaggle and put `train.csv` and `test.csv` in `data/`.
+2. `python src/baseline.py cv` gives the score on official data only.
+3. Optional: put `ntl_open_pool.parquet` (250 MB, dataset `crtproduction/name-that-llm-open-pool`) in `data/`, then run `python src/baseline.py cv-pool`.
+4. `python src/build_notebook.py` rebuilds `notebook/submission.ipynb`, the file to upload to Kaggle.
+
+## Rules of thumb
+- Keep each prompt in one fold. All 18 models answer the same prompts, and mixed folds give misleading scores.
+- Scores from models trained on the extra passages are reported to read 0.03 to 0.04 higher locally than on the board.
+- Don't force one passage per model within a prompt. Others gained locally and lost on the board.
+- Don't put competition data in a public repo, and don't share code privately outside the team.

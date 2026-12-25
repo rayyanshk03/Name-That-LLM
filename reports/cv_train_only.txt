@@ -1,0 +1,26 @@
+fold 0: 0.2982  (39s)
+fold 1: 0.3148  (78s)
+fold 2: 0.3241  (41s)
+fold 3: 0.3241  (126s)
+fold 4: 0.3407  (72s)
+grouped CV balanced accuracy: 0.3204
+
+recall per model
+claude-fable-5            0.054
+glm-5.3-flash             0.100
+glm-5.3                   0.100
+gpt-5.6-sol               0.160
+gpt-5.6-terra             0.173
+gpt-5.5                   0.187
+claude-opus-4-8           0.253
+gemini-3.6-flash          0.273
+claude-sonnet-5           0.280
+gpt-5.6-luna              0.287
+gemini-3.8-flash          0.300
+gemini-3.7-flash          0.300
+kimi-k3                   0.347
+qwen3.8-max               0.393
+claude-opus-4-6           0.427
+gpt-6-astra               0.593
+claude-opus-5             0.660
+gemini-3.1-pro-preview    0.880
