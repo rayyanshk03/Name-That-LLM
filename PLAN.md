@@ -15,15 +15,22 @@ Checked on 25 December 2026. Final submissions close 15 January 05:29 IST. Joini
 
 These lines keep rising as people copy better public notebooks. The final ranking uses the other 60% of the test. A forum simulation puts public-to-private swings at about 0.02.
 
-## Starting point
-Public notebook "0.770 | Bi-Cluster Readers improved, groups of 6" by ArtKoo (Apache 2.0), built on work by omerfarukmerey, stupidxie's team, lightningv08 and others. Credit them all.
-https://www.kaggle.com/code/artkoo/0-770-bi-cluster-readers-improved-groups-of-6
-- Kaggle staff confirmed that public weights and public community datasets may be used.
-- It runs close to the 9-hour limit, so a new model must replace a weaker part, not just be added.
-- Many teams run the same notebook. On its own it can't reach the top.
+## Starting point (changed on the evening of 25 December)
+The 0.770 notebook by ArtKoo no longer runs as a copy: one of its inputs (`ntl-mistral-nf4`) is not accessible any more. Better public notebooks appeared the same day.
+
+| Order | Notebook | Score | Why |
+|---|---|---|---|
+| Submission 1 | [Name That LLM - Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov | 0.775, shown by Kaggle | four group readers, all inputs exist, check run took 8 minutes |
+| Submission 2 | [ntllm 0781 five bicl maxk6 pair merged](https://www.kaggle.com/code/posuto/ntllm-0781-five-bicl-maxk6-pair-merged) by posuto | 0.781 only in the title, Kaggle shows no score | adds a fifth reader (Olmo 32B) and a Qwen3-14B pair model, all inputs exist |
+
+- [ntllm 0782](https://www.kaggle.com/code/posuto/ntllm-0782-huanansu-lb780-copy) has the same code as 0781 except the readers see up to 4 answers at once instead of 6. Its score is not shown either.
+- Five readers in one run may come close to the 9-hour limit. Not checked.
+- Kaggle staff confirmed that public weights and public community datasets may be used. Keep every author's credits.
+- Many teams run these notebooks, so a copy alone can't reach the top, and the medal lines will rise.
 
 ## What we add
-1. **Our own group reader.** Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
+0. **Combine the two submissions.** Submission 1 ends with soft penalties for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
+1. **Our own group reader.** All five published readers come from one team, so a reader trained on different data adds something new. Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
 2. **The hard pairs.** gemini-3.7-flash vs 3.8-flash, and claude-fable-5 vs glm-5.3 vs glm-5.3-flash. Most remaining errors are reported there.
 3. **Honest validation.** Hold out whole prompts and score with 1 to 4 answers per prompt, like the hidden test. Full 18-answer groups give gains that vanish on the board.
 4. **A strong team.** Top teams combine different data and models. A good reader of our own is what makes us worth merging with.
@@ -31,7 +38,7 @@ https://www.kaggle.com/code/artkoo/0-770-bi-cluster-readers-improved-groups-of-6
 ## Schedule
 | Dates | Work | Done when |
 |---|---|---|
-| 25-26 Dec | Copy the 0.770 notebook, submit unchanged | We see about 0.77 on the board |
+| 25-26 Dec | Submit the 0.775 notebook unchanged, then the five-reader one | We see about 0.775 on the board, and know if five readers beat four |
 | 26-28 Dec | Get the Open Pool, build the group data and the hold-out | The hold-out ranks known public readers sensibly |
 | 28 Dec-2 Jan | Train our group reader on Kaggle GPU or TPU | It beats 0.745 alone on the fresh hold-out |
 | 2-5 Jan | Swap it into the notebook, one change per submission | A gain of 0.0075 or more, or it is dropped |
