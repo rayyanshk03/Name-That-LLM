@@ -30,7 +30,7 @@ The 0.770 notebook by ArtKoo no longer runs as a copy: one of its inputs (`ntl-m
 
 **Submission 2 was sent on 25 December, about 23:15 IST.** Its check run passed in 1,758 seconds with internet off. The full run may come close to 9 hours.
 
-**Submission 1 was sent on 25 December, about 20:41 IST.** Its check run passed in 515 seconds. The score is not in yet, and scoring can take up to 9 hours.
+**Submission 1 was sent on 25 December, about 20:41 IST.** Its check run passed in 515 seconds. It scored **0.775** (seen 26 December, 04:40 IST), place 407 of about 11,530, the same as the original notebook.
 
 Saving a version of this notebook on Kaggle:
 - Stay on the editor page until the save finishes. It is slow with 40 inputs. Early saves ended in a cancelled run and two 499 errors.

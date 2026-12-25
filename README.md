@@ -15,7 +15,7 @@ First real score on 25 December: **0.320** (5 folds grouped by prompt, official 
 
 | Date | Entry | Public score |
 |---|---|---|
-| 25 Dec 2026 | Unchanged copy of [Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov (Apache 2.0) | waiting, the author's own score is 0.775 |
+| 25 Dec 2026 | Unchanged copy of [Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov (Apache 2.0) | **0.775**, place 407 of about 11,530 on 26 Dec at 04:40 IST (same as the author's own score) |
 | 25 Dec 2026 | unchanged copy of [ntllm 0781](https://www.kaggle.com/code/posuto/ntllm-0781-five-bicl-maxk6-pair-merged) by posuto | waiting, Kaggle shows no score for the original |
 | 26 Dec 2026 | our combined notebook, build 3c42c96016: five readers, repeated-author steps, faster Mistral, time guard | waiting |
 
