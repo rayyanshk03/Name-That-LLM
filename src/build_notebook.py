@@ -1,4 +1,4 @@
-"""Wrap src/baseline.py as notebook/submission.ipynb for Kaggle (internet off)."""
+"""Wrap src/baseline.py as notebook/baseline_cpu.ipynb for Kaggle (internet off)."""
 import json
 from pathlib import Path
 
@@ -16,7 +16,7 @@ nb = {"cells": [cell("markdown", intro), cell("code", (root / "src/baseline.py")
       "nbformat": 4, "nbformat_minor": 5}
 for i, c in enumerate(nb["cells"]):
     c["id"] = f"cell-{i}"
-out = root / "notebook/submission.ipynb"
+out = root / "notebook/baseline_cpu.ipynb"
 out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(nb, indent=1))
 print("wrote", out)

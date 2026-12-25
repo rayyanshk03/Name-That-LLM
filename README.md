@@ -24,7 +24,7 @@ What other people report (not our results): text statistics on the official data
 1. Accept the rules on Kaggle and put `train.csv` and `test.csv` in `data/`.
 2. `python src/baseline.py cv` gives the score on official data only.
 3. Optional: put `ntl_open_pool.parquet` (250 MB, dataset `crtproduction/name-that-llm-open-pool`) in `data/`, then run `python src/baseline.py cv-pool`.
-4. `python src/build_notebook.py` rebuilds `notebook/submission.ipynb`, the file to upload to Kaggle.
+4. `python src/build_notebook.py` rebuilds `notebook/baseline_cpu.ipynb`, the file to upload to Kaggle.
 
 ## Rules of thumb
 - Keep each prompt in one fold. All 18 models answer the same prompts, and mixed folds give misleading scores.

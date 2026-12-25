@@ -39,10 +39,10 @@ Saving a version of this notebook on Kaggle:
 ## What we add
 0. **Combine the two submissions.** Submission 1 ends with two steps for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
    - Built with `src/build_combined.py`, not run on Kaggle or submitted yet.
-   - The added steps need a prompt groups file that submission 2 never saves. The script adds that line. Without it the steps do nothing and show no error.
+   - The added steps need a prompt groups file that submission 2 never saves. The script adds that line, and prints a warning if the file is missing.
    - They can change at most 3.7% of answers (2.5% + 1.2%), so expect a small gain.
-   - `src/test_combined.py` proves the steps run, using simulated scores. In that test the second step changed no rows, so its rewriting of answers is not exercised yet.
-   - Submission 1 also stops itself at 8 h 40 min and keeps its last good answer. Submission 2 does not, so a slow run could fail.
+   - Time guard: valid answers are saved after every reader and stage, and the newest ones are used if the run crashes or reaches 8.5 hours. Submission 2 as sent has no such protection, so a slow run would score nothing.
+   - `src/test_combined.py` checks each added step on its own, the reader loop with a broken reader, and the guard after a crash and a timeout.
 1. **Our own group reader.** All five published readers come from one team, so a reader trained on different data adds something new. Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
 2. **The hard pairs.** gemini-3.7-flash vs 3.8-flash, and claude-fable-5 vs glm-5.3 vs glm-5.3-flash. Most remaining errors are reported there.
 3. **Honest validation.** Hold out whole prompts and score with 1 to 4 answers per prompt, like the hidden test. Full 18-answer groups give gains that vanish on the board.
