@@ -16,6 +16,7 @@ First real score on 25 December: **0.320** (5 folds grouped by prompt, official 
 | Date | Entry | Public score |
 |---|---|---|
 | 25 Dec 2026 | Unchanged copy of [Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov (Apache 2.0) | waiting, the author's own score is 0.775 |
+| 25 Dec 2026 | unchanged copy of [ntllm 0781](https://www.kaggle.com/code/posuto/ntllm-0781-five-bicl-maxk6-pair-merged) by posuto | waiting, Kaggle shows no score for the original |
 
 What other people report (not our results): text statistics on the official data score about 0.35 on the public board, the same idea with extra public passages about 0.42, and full public pipelines about 0.73. On 25 December first place was 0.857 and 99th was 0.781.
 

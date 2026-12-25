@@ -9,3 +9,4 @@ __pycache__/
 kaggle.json
 .env
 .DS_Store
+build/

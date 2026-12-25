@@ -28,6 +28,8 @@ The 0.770 notebook by ArtKoo no longer runs as a copy: one of its inputs (`ntl-m
 - Kaggle staff confirmed that public weights and public community datasets may be used. Keep every author's credits.
 - Many teams run these notebooks, so a copy alone can't reach the top, and the medal lines will rise.
 
+**Submission 2 was sent on 25 December, about 23:15 IST.** Its check run passed in 1,758 seconds with internet off. The full run may come close to 9 hours.
+
 **Submission 1 was sent on 25 December, about 20:41 IST.** Its check run passed in 515 seconds. The score is not in yet, and scoring can take up to 9 hours.
 
 Saving a version of this notebook on Kaggle:
@@ -35,7 +37,12 @@ Saving a version of this notebook on Kaggle:
 - Copies start with internet on, even when the Settings menu says it is off. Turn it off, reload the page, and check the menu again before saving. Kaggle refuses to submit a version saved with internet on, and fixing it means another test run.
 
 ## What we add
-0. **Combine the two submissions.** Submission 1 ends with soft penalties for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
+0. **Combine the two submissions.** Submission 1 ends with two steps for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
+   - Built with `src/build_combined.py`, not run on Kaggle or submitted yet.
+   - The added steps need a prompt groups file that submission 2 never saves. The script adds that line. Without it the steps do nothing and show no error.
+   - They can change at most 3.7% of answers (2.5% + 1.2%), so expect a small gain.
+   - `src/test_combined.py` proves the steps run, using simulated scores. In that test the second step changed no rows, so its rewriting of answers is not exercised yet.
+   - Submission 1 also stops itself at 8 h 40 min and keeps its last good answer. Submission 2 does not, so a slow run could fail.
 1. **Our own group reader.** All five published readers come from one team, so a reader trained on different data adds something new. Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
 2. **The hard pairs.** gemini-3.7-flash vs 3.8-flash, and claude-fable-5 vs glm-5.3 vs glm-5.3-flash. Most remaining errors are reported there.
 3. **Honest validation.** Hold out whole prompts and score with 1 to 4 answers per prompt, like the hidden test. Full 18-answer groups give gains that vanish on the board.
