@@ -9,7 +9,13 @@ Kaggle competition: say which of 18 models wrote a short passage. https://www.ka
 - **Awards medals:** yes.
 
 ## Status
-First real score on 25 December: **0.320** (5 folds grouped by prompt, official data only, not submitted). See `reports/cv_train_only.txt`. The classifier comparison in `src/compare.py` was interrupted after 1 of 5 folds and is not worth finishing: text statistics can't reach a medal. The way forward is in [PLAN.md](PLAN.md): start from a public 0.775 notebook, then add our own model. Nothing has been submitted by us so far.
+First real score on 25 December: **0.320** (5 folds grouped by prompt, official data only, not submitted). See `reports/cv_train_only.txt`. The classifier comparison in `src/compare.py` was interrupted after 1 of 5 folds and is not worth finishing: text statistics can't reach a medal. The way forward is in [PLAN.md](PLAN.md): start from a public 0.775 notebook, then add our own model.
+
+**Submissions**
+
+| Date | Entry | Public score |
+|---|---|---|
+| 25 Dec 2026 | Unchanged copy of [Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov (Apache 2.0) | waiting, the author's own score is 0.775 |
 
 What other people report (not our results): text statistics on the official data score about 0.35 on the public board, the same idea with extra public passages about 0.42, and full public pipelines about 0.73. On 25 December first place was 0.857 and 99th was 0.781.
 

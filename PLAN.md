@@ -28,6 +28,12 @@ The 0.770 notebook by ArtKoo no longer runs as a copy: one of its inputs (`ntl-m
 - Kaggle staff confirmed that public weights and public community datasets may be used. Keep every author's credits.
 - Many teams run these notebooks, so a copy alone can't reach the top, and the medal lines will rise.
 
+**Submission 1 was sent on 25 December, about 20:41 IST.** Its check run passed in 515 seconds. The score is not in yet, and scoring can take up to 9 hours.
+
+Saving a version of this notebook on Kaggle:
+- Stay on the editor page until the save finishes. It is slow with 40 inputs. Early saves ended in a cancelled run and two 499 errors.
+- Check that internet is off after the page has fully loaded. The first saved version had it on.
+
 ## What we add
 0. **Combine the two submissions.** Submission 1 ends with soft penalties for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
 1. **Our own group reader.** All five published readers come from one team, so a reader trained on different data adds something new. Models that read several answers to one prompt together gave the biggest recent gains (a third one: 0.764 to 0.769). Train one on Open Pool prompts that many of the 18 models answered, reading up to 6 at a time.
