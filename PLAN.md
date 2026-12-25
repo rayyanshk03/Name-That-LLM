@@ -32,7 +32,7 @@ The 0.770 notebook by ArtKoo no longer runs as a copy: one of its inputs (`ntl-m
 
 Saving a version of this notebook on Kaggle:
 - Stay on the editor page until the save finishes. It is slow with 40 inputs. Early saves ended in a cancelled run and two 499 errors.
-- Check that internet is off after the page has fully loaded. The first saved version had it on.
+- Copies start with internet on, even when the Settings menu says it is off. Turn it off, reload the page, and check the menu again before saving. Kaggle refuses to submit a version saved with internet on, and fixing it means another test run.
 
 ## What we add
 0. **Combine the two submissions.** Submission 1 ends with soft penalties for repeated authors in a prompt, submission 2 has more readers. Neither has both. This is the cheapest first change of our own.
