@@ -39,7 +39,7 @@ Saving a version of this notebook on Kaggle:
 ## Checked on 28 December, 11:15 IST
 - Our best is still 0.775, now place 1368 of about 11,860. On 26 December the same score was place 407.
 - About 410 teams share a public notebook that scores **0.780**. It uses four group readers (Phi-4, Qwen3-14B, Mistral 24B, Gemma 4 31B) with **equal** weights of 0.209075. The idea is from [nomechka and team biba i boba](https://www.kaggle.com/code/nomechka/0-769-to-0-780-public-lb-four-equal-votes-study).
-- Our combined notebook went the other way: a fifth reader (Olmo 32B), a pair reader and unequal weights. It did not beat 0.775. Others also report that the Olmo reader does not help.
+- Our combined notebook went the other way: a fifth reader (Olmo 32B), a pair reader and unequal weights. It scored **0.759**, and the unchanged five-reader copy (submission 2) timed out. Others also report that the Olmo reader does not help.
 - Safest public version found: [ntl 0780 bicl4 eq guarded](https://www.kaggle.com/code/souvikdbiswas/ntl-0780-bicl4-eq-guarded), 0.780 on the board, stops itself at 8 h 40 min. It saves nothing between its small CPU model and the end of all four readers, so a slow disk can still cost a run.
 - Kaggle disks have been slow for several people (20 MB/s instead of 264 in one report), and long notebooks time out.
 - What people above 0.80 report: one at 0.801 scores each passage with all four open-weight models themselves (GLM 5.3, GLM 5.3 Flash, Kimi K3, Qwen 3.8 Max). One at 0.841 has about 44,000 passages of their own made with paid APIs. Single-answer readers trained by others lost about 0.008 on the board.
