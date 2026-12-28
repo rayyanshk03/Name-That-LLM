@@ -318,7 +318,7 @@ class Data:
         for c in self.clusters(split, rng, sizes, buckets[-1]):
             bins[next(L for L in buckets if c[1] <= L)].append(c)
         for L, cs in bins.items():
-            B = max(8, tokens // L // 8 * 8)
+            B = max(2, tokens // L)
             for i in range(0, len(cs), B):
                 if fill or i + B <= len(cs):
                     out.append((L, B, cs[i:i + B]))

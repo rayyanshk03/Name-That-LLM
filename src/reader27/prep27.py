@@ -12,7 +12,7 @@ LABELS = ["gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astr
           "gemini-3.7-flash", "gemini-3.8-flash", "claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5",
           "claude-sonnet-5", "qwen3.8-max", "glm-5.3", "glm-5.3-flash", "kimi-k3"]
 HEADER = "Answers to one prompt, each written by an AI model:\n\n"
-MARKDOWN = re.compile(r"^\s*(#|[-*+] |\d+[.)] |>|```)|\*\*|__|\]\(", re.M)
+MARKDOWN = re.compile(r"^\s*(?:#|[-*+] |\d+[.)] |>|```)|\*\*|__|\]\(", re.M)
 
 
 def norm(t):
@@ -37,6 +37,10 @@ def clean(pool, train, cap=14000, fresh_prompts=300, sim=0.3, seed=0, log=print)
     log("Kaggle Benchmarks flags", flag, "rows", int(bad.sum()))
     d = d[~bad]
     n["not from Kaggle Benchmarks"] = len(d)
+    # Flags set by the pool's author: possibly served by another model than its label says.
+    if "flag_gemini37_routing_risk" in d.columns:
+        d = d[~d.flag_gemini37_routing_risk.astype(bool)]
+        n["no routing risk"] = len(d)
     d["text"] = d.text.astype(str).str.strip()
     words = d.text.str.split().str.len()
     d = d[(words >= 30) & (words <= 300) & ~d.text.str.contains("\n") & ~d.text.str.contains(MARKDOWN)]
@@ -50,7 +54,12 @@ def clean(pool, train, cap=14000, fresh_prompts=300, sim=0.3, seed=0, log=print)
     vec = TfidfVectorizer(sublinear_tf=True, stop_words="english", min_df=2, dtype=np.float32).fit(train.text)
     A, B = vec.transform(d.text), vec.transform(train.text).T.tocsr()
     top = np.concatenate([np.asarray((A[i:i + 4000] @ B).max(1).todense()).ravel() for i in range(0, A.shape[0], 4000)])
-    d = d[~d.prompt.isin(set(d.prompt[top >= sim]))]
+    near = top >= sim
+    for c in ("flag_near_train_prompt", "flag_train_prompt_regen"):
+        if c in d.columns:
+            log(c, int(d[c].sum()))
+            near |= d[c].astype(bool).to_numpy()
+    d = d[~d.prompt.isin(set(d.prompt[near]))]
     n["prompt not close to an official one"] = len(d)
 
     w = pd.to_numeric(d["w"], errors="coerce") if "w" in d.columns else pd.Series(1.0, d.index)

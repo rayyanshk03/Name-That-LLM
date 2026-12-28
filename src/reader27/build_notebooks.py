@@ -53,6 +53,19 @@ nb(OUT / "reader27_train.ipynb", [
     script("train27.py"),
     ("code", FIND + '''base = os.path.dirname(find("model-00018-of-00018.safetensors"))
 data = os.path.dirname(find("tokens.npz"))
-code = os.system(f"python -u train27.py --base {base} --data {data} --out /kaggle/working --hours 8.2")
-assert code == 0, "training failed, see the log above"'''),
+import subprocess, sys, time
+start, ok = time.time(), False
+for tokens in (12288, 8192, 4096):          # smaller batches if the TPU runs out of memory
+    left = 8.2 - (time.time() - start) / 3600
+    p = subprocess.Popen([sys.executable, "-u", "train27.py", "--base", base, "--data", data, "--out", "/kaggle/working",
+                          "--hours", f"{left:.2f}", "--tokens", str(tokens)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    tail = []
+    for line in p.stdout:
+        print(line, end="", flush=True)
+        tail = (tail + [line])[-400:]
+    ok = p.wait() == 0
+    if ok or "RESOURCE_EXHAUSTED" not in "".join(tail):
+        break
+    print("out of memory with", tokens, "tokens per step", flush=True)
+assert ok, "training failed, see the log above"'''),
 ])
