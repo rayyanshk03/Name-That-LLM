@@ -59,6 +59,15 @@ Saving a version of this notebook on Kaggle:
 4. **Adaptive blend.** A second model that sets the weights per passage was the only idea that helped in the [local tests](reports/idea_tests.md), +0.020 on weak models. It needs fair predictions from the big readers before it can be trusted.
 5. **A strong team.** Top teams combine different data and models. A good reader of our own is what makes us worth merging with.
 
+## Our 27B group reader: status on 28 December, 22:26 IST
+- **What it is:** Qwen3.8-27B with a small trained add-on (LoRA, rank 16) that reads up to 6 answers to one prompt together. The code is in `src/reader27/`.
+- **Tests:** on a tiny random model the trainer matches the official code (largest difference 3e-06), the training loss falls, and the saved reader gives the same scores in PyTorch. The full 27B model has not been run yet, so its speed and memory use are unknown.
+- **Data:** 240,762 training answers on 75,933 prompts. Left out: Kaggle Benchmarks rows, duplicates of `train.csv`, and prompts close to an official one. Held out for scoring: 4,805 pool answers and 30 official prompts.
+- **Training:** queued on Kaggle's free TPU, set to stop after 8.2 hours.
+- **Bar to pass:** beat 0.745 alone on the fresh hold-out. If it does not, it stays out of the notebook.
+
+**Next submission:** an unchanged private copy of [ntl-0780-bicl4-eq-guarded](https://www.kaggle.com/code/souvikdbiswas/ntl-0780-bicl4-eq-guarded). Its check run has been waiting for a GPU since 11:19 IST, so it has not been submitted.
+
 ## Schedule
 | Dates | Work | Done when |
 |---|---|---|
