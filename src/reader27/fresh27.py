@@ -107,6 +107,24 @@ def report(Bank, folder, part, P, labels, pool):
     return out
 
 
+def stage(base, work="/kaggle/temp/base27"):
+    """Copy the weights to the local disk, four files at a time: reading them piecewise from /kaggle/input takes hours."""
+    import shutil
+    from concurrent.futures import ThreadPoolExecutor
+    os.makedirs(work, exist_ok=True)
+    files = [f for f in sorted(os.listdir(base)) if os.path.isfile(f"{base}/{f}")]
+    need, free = sum(os.path.getsize(f"{base}/{f}") for f in files), shutil.disk_usage(work).free
+    log(f"copying {need / 2**30:.0f} GB, {free / 2**30:.0f} GB free")
+    assert free > need + 2**30, "not enough local disk for the weights"
+    t, done = time.time(), 0
+    with ThreadPoolExecutor(4) as ex:
+        for f in ex.map(lambda f: shutil.copyfile(f"{base}/{f}", f"{work}/{f}"), files):
+            done += os.path.getsize(f)
+            if f.endswith(".safetensors"):
+                log(f"  {done / 2**30:.0f} GB copied, {done / 2**20 / (time.time() - t):.0f} MB/s")
+    return work
+
+
 def load_model(base):
     """The language part of Qwen3.8-27B, quantised to 4 bits while loading, split over two T4s."""
     import torch
@@ -136,6 +154,7 @@ def main():
     from infer27 import Reader27
     sys.path.insert(0, a.bank)
     from scorer import Bank
+    a.base = stage(a.base)
     reader = Reader27(load_model(a.base), a.reader)
     labels = reader.meta["labels"]
 
