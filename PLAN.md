@@ -133,6 +133,6 @@ So its score depends on how fast the machine is. Another competitor reports 0.78
 The hidden run gives no log, so a slow run is the likely cause, not a proven one.
 
 Next candidate: the public 0.797 notebook by fjnulinweisong (peer rerank, no extra model passes, public inputs only). It has the same time limits,
-so it can also score low. A private copy passed its short check. Not submitted.
+so it can also score low. A private copy passed its short check and was submitted once at 20:13 IST on 1 January.
 The other 0.797 notebook (omerfarukmerey) needs a private input, but its idea of reading close calls first is public:
 the author reports 0.786 without it and 0.795 with it, one run each.
