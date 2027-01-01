@@ -72,6 +72,14 @@ Saving a version of this notebook on Kaggle:
 - The bar was 0.745 on fresh answers, so **it did not pass** and stays out as a reader of its own.
 - It may still help a little inside a blend, because its errors could differ. That has to be measured before using it.
 
+## Our own writer model: queued on 1 January
+- Qwen3-14B-Base with a LoRA add-on (`src/writer14/`), in the same format as the public 0.796 writer, so it can take the same slot and remove the mirror question.
+- Three stages: write each text after its author's name, tell the true author from similar ones, then the official training prompts.
+- Checked on a tiny model before queueing: scores equal the official Qwen3 code to 0.00005, training runs, and the saved weights give the same scores in PyTorch.
+- Data: 240,762 pool texts and 2,159 official ones for training; 540 official and 4,805 pool texts held out, no prompt shared with training.
+- Private notebooks: `ntl-writer14-prep` (done) and `ntl-writer14-train` (version 1, waiting for a TPU). It also scores the public writer on the same held-out texts.
+- **Rule:** use it only if it matches or beats the public writer there. The public one may have trained on some of those texts, so a near tie counts in our favour.
+
 ## Schedule
 | Dates | Work | Done when |
 |---|---|---|
