@@ -18,7 +18,7 @@ First real score on 25 December: **0.320** (5 folds grouped by prompt, official 
 | 25 Dec 2026 | Unchanged copy of [Who am I 2?](https://www.kaggle.com/code/romantamrazov/name-that-llm-who-am-i-2) by romantamrazov (Apache 2.0) | **0.775**, place 407 of about 11,530 on 26 Dec at 04:40 IST (same as the author's own score) |
 | 25 Dec 2026 | unchanged copy of [ntllm 0781](https://www.kaggle.com/code/posuto/ntllm-0781-five-bicl-maxk6-pair-merged) by posuto | no score, ran out of time |
 | 26 Dec 2026 | our combined notebook, build 3c42c96016: five readers, repeated-author steps, faster Mistral, time guard | 0.759, worse than the plain copy |
-| 1 Jan 2027 | Unchanged copy of [ntl-0780-bicl4-eq-guarded](https://www.kaggle.com/code/souvikdbiswas/ntl-0780-bicl4-eq-guarded) by souvikdbiswas, version 2, internet off | scoring (author's score 0.780) |
+| 1 Jan 2027 | Unchanged copy of [ntl-0780-bicl4-eq-guarded](https://www.kaggle.com/code/souvikdbiswas/ntl-0780-bicl4-eq-guarded) by souvikdbiswas, version 2, internet off | 0.780 (author's score 0.780) |
 | 1 Jan 2027 | Unchanged copy of [ntl-0796-writer-repro](https://www.kaggle.com/code/chunjiangmaomao/ntl-0796-writer-repro) by chunjiangmaomao, version 1, internet off | scoring (author's score 0.796) |
 
 What other people report (not our results): text statistics on the official data score about 0.35 on the public board, the same idea with extra public passages about 0.42, and full public pipelines about 0.73. On 25 December first place was 0.857 and 99th was 0.781.

@@ -113,3 +113,15 @@ Weights 0.2 and 1.0 give -0.0015 and +0.0021. Choosing among all 18 models: +0.0
 Correction: no newer passage is in the Open Pool, but about 78% of its prompts are. The prompt filter in the first run compared codes with words
 and removed nothing; it is fixed and the saved readings will be scored again on CPU. In the first set, 3,883 of 6,486 passages are in
 the pool (Aryan's page), so only the score without them counts there.
+
+**Both sets, scored again without passages or prompts that are in the Open Pool** (weight 0.4, only models that occur):
+
+| Set | Passages | Four public | With ours | Mean gain | Draws won |
+|---|---|---|---|---|---|
+| First | 2,591 | 0.8287 | 0.8325 | +0.0038 | 291 of 300 |
+| Newer | 555 | 0.6318 | 0.6370 | +0.0049 | 223 of 300 |
+
+A small gain on both, just under the bar (0.005 and 240) on both. Weight 1.0 gives +0.0076 on the first set and -0.0072 on the newer one,
+so a higher weight is not safe. Decision: the 27B reader stays out of our submissions. At about 200 tokens/s on 2 x T4 it is also slow.
+
+**0.780 copy: scored 0.780 on 1 January** (place 2,505 at 17:40 IST, from about 2,800).
