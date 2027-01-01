@@ -63,7 +63,8 @@ Saving a version of this notebook on Kaggle:
 - **Place:** 2788 of about 12,500 with 0.775. First is 0.893, third 0.868, tenth 0.854, 49th 0.827.
 - **Why we dropped:** a new public notebook scores 0.796. It adds a last "writer" model to the 0.785 pipeline. Several forks also measured 0.796, but some got only 0.77, so copy it unchanged.
 - **Open question on it:** its writer adapter comes from a mirror, because the original dataset is gone. The hosts have not yet said whether that is fine for a final entry.
-- **Our 0.780 copy:** version 1 passed its check but could not be submitted, because it was saved with internet on. Version 2 has internet off and is queued. Nothing new has been submitted yet.
+- **Submitted on 1 January, about 10:38 and 10:47 IST:** the 0.780 copy (version 2) and the 0.796 copy (version 1), both unchanged and with internet off. Both passed their check runs. Scores are pending; 3 submissions were left that day.
+- **Check of the 0.796 copy:** 208 seconds, no timeout, same output as the author's run. The writer model read 28 of 36 check answers and got 0.893 right; the author's run read 35 and got 0.914.
 
 ## Our 27B group reader: first training result
 - Qwen3.8-27B with a LoRA add-on (`src/reader27/`), 8 hours on a Kaggle TPU. 12,288 tokens per step ran out of memory, so it used 8,192. Speed was about 2,070 tokens a second; it finished 5,900 of 13,819 planned steps.
