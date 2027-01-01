@@ -125,3 +125,14 @@ A small gain on both, just under the bar (0.005 and 240) on both. Weight 1.0 giv
 so a higher weight is not safe. Decision: the 27B reader stays out of our submissions. At about 200 tokens/s on 2 x T4 it is also slow.
 
 **0.780 copy: scored 0.780 on 1 January** (place 2,505 at 17:40 IST, from about 2,800).
+
+## The 0.796 copy scored 0.770 (1 January)
+
+The code was unchanged. It drops a reader that takes over 75 minutes, and if the run passes 8 h 45 min it returns the last complete earlier answer.
+So its score depends on how fast the machine is. Another competitor reports 0.786 from the same unchanged notebook.
+The hidden run gives no log, so a slow run is the likely cause, not a proven one.
+
+Next candidate: the public 0.797 notebook by fjnulinweisong (peer rerank, no extra model passes, public inputs only). It has the same time limits,
+so it can also score low. A private copy passed its short check. Not submitted.
+The other 0.797 notebook (omerfarukmerey) needs a private input, but its idea of reading close calls first is public:
+the author reports 0.786 without it and 0.795 with it, one run each.
