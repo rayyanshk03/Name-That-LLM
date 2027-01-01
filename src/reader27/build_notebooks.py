@@ -1,4 +1,4 @@
-"""Write the two private Kaggle notebooks: build/reader27_prep.ipynb (CPU) and build/reader27_train.ipynb (TPU v5e-8)."""
+"""Write the private Kaggle notebooks: build/reader27_prep.ipynb (CPU), reader27_train.ipynb (TPU v5e-8) and reader27_fresh.ipynb (2 x T4)."""
 import json
 from pathlib import Path
 
@@ -68,4 +68,18 @@ for tokens in (12288, 8192, 4096):          # smaller batches if the TPU runs ou
         break
     print("out of memory with", tokens, "tokens per step", flush=True)
 assert ok, "training failed, see the log above"'''),
+])
+nb(OUT / "reader27_fresh.ipynb", [
+    ("markdown", "# Group reader on Qwen3.8-27B, part 3: does it add to the four public readers?\nTest on "
+     "[fresh passages by Aryan Awasthi](https://www.kaggle.com/datasets/aryanawasthiteykik/ntl-frozen-features) (CC BY-SA 4.0), 2 x T4."),
+    ("code", "!pip install -q -U transformers accelerate bitsandbytes 2>&1 | tail -2\n!pip list 2>/dev/null | grep -iE '^(torch|transformers|accelerate|bitsandbytes) '\n!nvidia-smi -L"),
+    script("infer27.py"), script("fresh27.py"),
+    ("code", FIND + '''import subprocess, sys
+folder = lambda *k: os.path.dirname(find(*k))
+p = subprocess.Popen([sys.executable, "-u", "fresh27.py", "--base", folder("model-00018-of-00018.safetensors"), "--reader", folder("meta.json", "/reader27/"),
+                      "--data", folder("tokens.npz", "data27"), "--bank", folder("new_passages.csv"), "--pool", find("ntl_open_pool.parquet"),
+                      "--out", "/kaggle/working"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+for line in p.stdout:
+    print(line, end="", flush=True)
+assert p.wait() == 0, "test failed, see the log above"'''),
 ])

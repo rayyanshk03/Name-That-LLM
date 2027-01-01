@@ -96,3 +96,12 @@ Saving a version of this notebook on Kaggle:
 - Don't trust differences under about 0.0075.
 - Don't generate data with the Kaggle Benchmarks quota: the hosts said it isn't meant for that.
 - Don't label test passages by hand, or share code or data privately outside the team.
+
+## Does our 27B reader add to the four public readers? Running on 1 January
+
+`src/reader27/fresh27.py`, private notebook `ntl-reader27-fresh` (2 x T4), on both parts of Aryan Awasthi's public
+`ntl-frozen-features`. Fixed before looking: the groups in `read_together`, two reading orders, half plain and half centred head,
+weight 0.4 next to four readers at 1. The run first repeats our official hold-out score in 4 bits and stops if it is below 0.68.
+Results are also given without passages (and prompts) that are in the Open Pool, because the reader was trained on it.
+Bar: mean gain above 0.005 and at least 240 of 300 draws won, on both parts. The scoring code reproduces the page's 0.833 and 0.663
+for the four public readers.
