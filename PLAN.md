@@ -105,3 +105,11 @@ weight 0.4 next to four readers at 1. The run first repeats our official hold-ou
 Results are also given without passages (and prompts) that are in the Open Pool, because the reader was trained on it.
 Bar: mean gain above 0.005 and at least 240 of 300 draws won, on both parts. The scoring code reproduces the page's 0.833 and 0.663
 for the four public readers.
+
+**Newer set (2,532 passages), 1 January: no gain.** The 4-bit reader repeats the official hold-out (0.704). Alone it scores 0.626, the
+four public readers score 0.663, and with our reader at the fixed weight 0.4 the mix scores 0.663 (mean gain +0.0003, 160 of 300 draws).
+Weights 0.2 and 1.0 give -0.0015 and +0.0021. Choosing among all 18 models: +0.0030 (248 of 300), also below the bar. So the rule
+(both sets) has failed whatever the first set says; the first set is still being read.
+Correction: no newer passage is in the Open Pool, but about 78% of its prompts are. The prompt filter in the first run compared codes with words
+and removed nothing; it is fixed and the saved readings will be scored again on CPU. In the first set, 3,883 of 6,486 passages are in
+the pool (Aryan's page), so only the score without them counts there.

@@ -145,38 +145,47 @@ def load_model(base):
     return lm
 
 
+def open_pool(file):
+    """Normalised texts and prompts of the Open Pool. The pool itself holds only prompt codes, the words are in prompts.parquet."""
+    text = pd.read_parquet(file, columns=["text"]).text
+    prompt = pd.read_parquet(os.path.join(os.path.dirname(file), "prompts.parquet")).prompt_text
+    pool = dict(text=set(text.map(norm)) - {""}, prompt=set(prompt.dropna().map(norm)) - {""})
+    log("Open Pool texts", len(pool["text"]), "prompts", len(pool["prompt"]))
+    return pool
+
+
 def main():
     ap = argparse.ArgumentParser()
-    for k in ("base", "reader", "data", "bank", "pool", "out"):
+    for k in ("bank", "pool", "out"):
         ap.add_argument("--" + k, required=True)
+    for k in ("base", "reader", "data", "saved"):       # saved: folder with fresh27_*.npz, then only the scoring is repeated (CPU)
+        ap.add_argument("--" + k)
     a = ap.parse_args()
-    from transformers import AutoTokenizer
-    from infer27 import Reader27
     sys.path.insert(0, a.bank)
     from scorer import Bank
-    a.base = stage(a.base)
-    reader = Reader27(load_model(a.base), a.reader)
-    labels = reader.meta["labels"]
-
-    z = np.load(f"{a.data}/tokens.npz")
-    rows = np.flatnonzero(z["split"] == 2)
-    P = read(reader, [z["tok"][z["off"][i]:z["off"][i + 1]].tolist() for i in rows],
-             split_groups(z["prompt"][rows], np.random.default_rng(7)), name="official hold-out")
-    acc = balanced(P, z["label"][rows])
-    log(f"CHECK official hold-out, {len(rows)} answers: balanced accuracy {acc:.4f} in 4 bits (TPU: 0.702 plain to about 0.715)")
-    assert acc > 0.68, "the 4-bit copy does not repeat the TPU score"
-
-    tok = AutoTokenizer.from_pretrained(a.base)
-    p = pd.read_parquet(a.pool)
-    pool = dict(text=set(p.text.map(norm)), prompt=set().union(*[set(p[c].dropna().map(norm)) for c in p.columns
-                if c.startswith("prompt") and p[c].dtype == object]) - {""})
-    log("Open Pool texts", len(pool["text"]), "prompts", len(pool["prompt"]), "from", [c for c in p.columns if c.startswith("prompt")])
-    del p
-    out = dict(official_holdout=acc)
+    pool, out = open_pool(a.pool), {}
+    if not a.saved:
+        from transformers import AutoTokenizer
+        from infer27 import Reader27
+        a.base = stage(a.base)
+        reader = Reader27(load_model(a.base), a.reader)
+        labels, tok = reader.meta["labels"], AutoTokenizer.from_pretrained(a.base)
+        z = np.load(f"{a.data}/tokens.npz")
+        rows = np.flatnonzero(z["split"] == 2)
+        P = read(reader, [z["tok"][z["off"][i]:z["off"][i + 1]].tolist() for i in rows],
+                 split_groups(z["prompt"][rows], np.random.default_rng(7)), name="official hold-out")
+        out["official_holdout"] = acc = balanced(P, z["label"][rows])
+        log(f"CHECK official hold-out, {len(rows)} answers: balanced accuracy {acc:.4f} in 4 bits (TPU: 0.702 plain to about 0.715)")
+        assert acc > 0.68, "the 4-bit copy does not repeat the TPU score"
     for part, file in (("new", "new_passages.csv"), ("outside", "outside_passages.csv")):
         d = pd.read_csv(f"{a.bank}/{file}")
-        P = read(reader, tok(d.text.str.strip().tolist(), add_special_tokens=False)["input_ids"], split_groups(d.read_together), name=part)
-        np.savez(f"{a.out}/fresh27_{part}.npz", id=d.id.to_numpy(str), logp=P, labels=np.array(labels))
+        if a.saved:
+            z = np.load(f"{a.saved}/fresh27_{part}.npz")
+            P, labels = z["logp"], z["labels"].tolist()
+            assert (z["id"] == d.id.to_numpy(str)).all()
+        else:
+            P = read(reader, tok(d.text.str.strip().tolist(), add_special_tokens=False)["input_ids"], split_groups(d.read_together), name=part)
+            np.savez(f"{a.out}/fresh27_{part}.npz", id=d.id.to_numpy(str), logp=P, labels=np.array(labels))
         out[part] = report(Bank, a.bank, part, P, labels, pool)
         json.dump(out, open(f"{a.out}/fresh27.json", "w"), indent=1)
     log("DONE")

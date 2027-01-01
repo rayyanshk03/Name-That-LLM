@@ -83,3 +83,12 @@ for line in p.stdout:
     print(line, end="", flush=True)
 assert p.wait() == 0, "test failed, see the log above"'''),
 ])
+nb(OUT / "reader27_fresh_score.ipynb", [
+    ("markdown", "# Group reader on Qwen3.8-27B, part 3b: score the saved readings again (CPU)"),
+    script("fresh27.py"),
+    ("code", FIND + '''import subprocess, sys
+r = subprocess.run([sys.executable, "fresh27.py", "--saved", os.path.dirname(find("fresh27_outside.npz")), "--bank", os.path.dirname(find("new_passages.csv")),
+                    "--pool", find("ntl_open_pool.parquet"), "--out", "/kaggle/working"], capture_output=True, text=True)
+print(r.stdout); print(r.stderr[-3000:])
+assert r.returncode == 0'''),
+])
