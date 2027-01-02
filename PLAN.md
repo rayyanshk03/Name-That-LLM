@@ -162,3 +162,13 @@ Suspect, not proven: the 0.797 code drops any of its four main readers after 75 
 - Same GPU type and software setting as our submitted copies. Not submitted.
 
 If a reader is dropped: raise its limit, keep the total under 8 h 48 min, and test again before asking to submit.
+
+### Progress at 13:00 IST, 2 January (run still going, no scores yet)
+
+- **The dropped-reader suspect is ruled out for this run.** All four readers finished ("members failed: none"). Phi-4 took 29 min, Qwen3-14B 17, Mistral 21 and Gemma 45, all under the 75-minute limit.
+- **New suspect: slow disk.** The GLM-5.3 step streams its weights from the Kaggle mount while it runs. At layer 16 it had been going for 3,353 s, of which 3,241 s was waiting for the disk, at about 0.02 GB/s.
+- GLM has no time limit of its own, and the Kimi step after it also streams from the mount. Later steps (GPT check, ATLAS, Flash, sibling, writer, peer) only run if time is left. At 8 h 48 min the notebook falls back to the last finished checkpoint, without an error.
+- Supporting report, not proof: a competitor in topic 773665 got 0.764 from a run of about 8 h 40 min and 0.780 from the same notebook later.
+- Not known: how fast the disk was in our scoring runs, because those have no log.
+
+Next: read the checkpoint scores when the run ends. If the later steps are cut off, give GLM and Kimi a time limit so the writer always runs, then test again. Ask before submitting.
