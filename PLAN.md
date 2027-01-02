@@ -136,3 +136,16 @@ Next candidate: the public 0.797 notebook by fjnulinweisong (peer rerank, no ext
 so it can also score low. A private copy passed its short check and was submitted once at 20:13 IST on 1 January.
 The other 0.797 notebook (omerfarukmerey) needs a private input, but its idea of reading close calls first is public:
 the author reports 0.786 without it and 0.795 with it, one run each.
+
+## The 0.797 copy also scored 0.770 (2 January)
+
+Read at 06:06 IST on 2 January: 0.770, the same as the 0.796 copy. Best stays 0.780, place 2672.
+
+- Two different writer notebooks got the same score on our account, about 0.026 below their authors' scores. A shared cause is plausible
+  (a reader dropped for time, or an earlier checkpoint restored by the time guard), but it is not proven: hidden runs give no log and no run time.
+- Chance is also possible. Others report 0.780 and 0.764 from one notebook, and 0.786 from the unchanged 0.796 notebook.
+- The short check run only reads a few rows and ends at the first checkpoint, so it cannot show a time problem.
+
+Next step to consider before any further writer copy is submitted: one full-length private run on training passages, about the size of the hidden test.
+Its log would show which readers finish, which checkpoint is used and how long each stage takes. It would use up to about 9 GPU hours.
+The close-calls-first writer queue should wait for that, because it cannot help if the writer stage is never reached.

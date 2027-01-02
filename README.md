@@ -20,7 +20,7 @@ First real score on 25 December: **0.320** (5 folds grouped by prompt, official 
 | 26 Dec 2026 | our combined notebook, build 3c42c96016: five readers, repeated-author steps, faster Mistral, time guard | 0.759, worse than the plain copy |
 | 1 Jan 2027 | Unchanged copy of [ntl-0780-bicl4-eq-guarded](https://www.kaggle.com/code/souvikdbiswas/ntl-0780-bicl4-eq-guarded) by souvikdbiswas, version 2, internet off | 0.780 (author's score 0.780) |
 | 1 Jan 2027 | Unchanged copy of [ntl-0796-writer-repro](https://www.kaggle.com/code/chunjiangmaomao/ntl-0796-writer-repro) by chunjiangmaomao, version 1, internet off | 0.770 (author's score 0.796) |
-| 1 Jan 2027 | Unchanged copy of [0.797 Peer Rerank](https://www.kaggle.com/code/fjnulinweisong/0-797-fjnuslw-peer-rerank-no-extra-llm-passes) by fjnulinweisong, version 1, internet off | scoring (author's score 0.797) |
+| 1 Jan 2027 | Unchanged copy of [0.797 Peer Rerank](https://www.kaggle.com/code/fjnulinweisong/0-797-fjnuslw-peer-rerank-no-extra-llm-passes) by fjnulinweisong, version 1, internet off | 0.770 (author's score 0.797) |
 
 What other people report (not our results): text statistics on the official data score about 0.35 on the public board, the same idea with extra public passages about 0.42, and full public pipelines about 0.73. On 25 December first place was 0.857 and 99th was 0.781.
 
