@@ -149,3 +149,16 @@ Read at 06:06 IST on 2 January: 0.770, the same as the 0.796 copy. Best stays 0.
 Next step to consider before any further writer copy is submitted: one full-length private run on training passages, about the size of the hidden test.
 Its log would show which readers finish, which checkpoint is used and how long each stage takes. It would use up to about 9 GPU hours.
 The close-calls-first writer queue should wait for that, because it cannot help if the writer stage is never reached.
+
+## Full-length test of the 0.797 notebook (started 2 January)
+
+Several public copies of the 0.796 and 0.797 notebooks show their authors' scores, so chance alone is a weaker explanation for our two 0.770 results.
+
+Suspect, not proven: the 0.797 code drops any of its four main readers after 75 minutes. Its author's notes describe a 150-minute limit, but this version never sets it. A dropped reader only shows in the log, and scoring runs have no log.
+
+- Private notebook `ntl-fulltest-0797`, built by `src/fulltest/build_notebook.py`. Only the data folder changes; every prediction step is the original.
+- Test set: 3,912 labelled passages, 1 to 4 answers per request, 18 authors. 16 authors come from Aryan's newer passages. Claude Fable 5 and Gemini 3.7 Flash exist only in the training file, so the score is also reported without them.
+- It saves every checkpoint and scores each one, so the log shows which readers finished, how long they took and what each later step adds.
+- Same GPU type and software setting as our submitted copies. Not submitted.
+
+If a reader is dropped: raise its limit, keep the total under 8 h 48 min, and test again before asking to submit.
