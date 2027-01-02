@@ -172,3 +172,30 @@ If a reader is dropped: raise its limit, keep the total under 8 h 48 min, and te
 - Not known: how fast the disk was in our scoring runs, because those have no log.
 
 Next: read the checkpoint scores when the run ends. If the later steps are cut off, give GLM and Kimi a time limit so the writer always runs, then test again. Ask before submitting.
+
+### Result (run ended after 8 h 48 min, read at 21:00 IST, 2 January)
+
+The later steps were cut off. The notebook stopped in the middle of Kimi and kept an earlier answer. GPT, ATLAS, Flash, the full sibling step, the writer and the peer step never ran.
+
+| Checkpoint | Accuracy | Without the two authors taken from train.csv |
+|---|---|---|
+| 01 four readers and the 27B blend | 0.7674 | 0.7454 |
+| 02 GLM | 0.7900 | 0.7701 |
+| 03 sibling and typography | 0.7744 | 0.7546 |
+| Final answer (03 plus two quick rules) | 0.7751 | 0.7557 |
+
+- **Time:** readers 3.0 h, GLM 3.2 h (433 GB at about 0.04 GB/s), GLM Flash 0.9 h, then Kimi had 1.7 h and needs about 5 h at that disk speed.
+- **Bulk copies were as slow:** three of the four reader models copied at about 30 MB/s with 32 readers at once. A different file loader would not fix this.
+- **The drop at step 03 comes from our test set.** The typography rule changed 84 answers. In train.csv only 1 of 2,699 passages breaks the rule, so it stays; the outside passages do not follow it.
+- This fits our two 0.770 scores, but does not prove the scoring runs were cut off too.
+
+### Fix being tested
+
+`src/fulltest/time_limits.py`, no prediction rule changes:
+
+- Kimi starts only if, at the disk speed GLM had, it can end 75 minutes before the limit. It also has a hard stop.
+- GLM has the same latest end time. If it is stopped, its child processes are stopped too and the base answer is kept.
+
+Test started about 21:05 IST as version 2 of the private copy `0-797-fjnuslw-peer-rerank-no-extra-llm-passes` (same inputs plus Aryan's passages). Not submitted. Compare its final score with 0.7751.
+
+Importing a notebook whose metadata has an empty input list clears the attached inputs. The builder now leaves that setting out.
